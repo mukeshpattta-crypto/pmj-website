@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PMJ Logistics Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,600;1,700;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, capable, operator-to-operator. No hype.
+   IDEA: a warehouse dock board — racks, cartons, a truck backed into a bay.
+   PICTURE: layered SVG warehouse scene with racking, cartons and a truck at the dock.
+   COLOUR and TYPE: white + deep slate ink, safety red-orange accent, cardboard tan support. Archivo headings, Inter body.
+   LAYOUT: full nav, hero band, services, locations, working load calculator, quote builder, footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1424);--ink:light-dark(#141a21,#e9edf1);--mute:light-dark(#5a6572,#9aa6b2);
+--band:light-dark(#eef3fa,#0e1a2c);--slate:light-dark(#0b2547,#071830);--line:light-dark(#dde2e7,#2a3540);
+--acc:#2f6fd0;--acc2:light-dark(#1f57b0,#5b93f0);--card:light-dark(#136a78,#2a9aab);--field:light-dark(#fff,#0f141a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Saira,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1,h2{font-style:italic;font-weight:800;color:light-dark(#0b2547,#e9edf1)}.dark h2{color:#fff}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h1 em{color:var(--acc);font-style:italic}h3{font-size:19px;font-weight:700}
+p{margin:.5em 0;max-width:68ch}a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--band)}.dark{background:var(--slate);color:#e9edf1}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.truck{animation:none!important}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;flex:none}.logo img,.flogo{display:block;background:#fff;border-radius:8px;padding:2px 6px;height:52px;width:auto}nav{border-bottom:3px solid var(--acc)!important}
+.links{display:flex;gap:4px;margin-inline-start:auto}
+.links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;white-space:nowrap}
+.links a:hover{background:var(--band)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:10px;border:0;background:var(--acc);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--acc2)}.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:820px){.links{display:none}.logo{margin-inline-end:auto}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:17px;color:var(--mute)}.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;padding:0;list-style:none;font-size:15px;font-weight:500}
+.ticks li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--acc);border-radius:2px;margin-inline-end:8px;vertical-align:middle}
+.scene{width:100%;height:auto;display:block;border-radius:16px}
+.truck{animation:dock 2.4s ease-out both}@keyframes dock{from{transform:translateX(120px)}to{transform:none}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
+.svc{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px}.gal figure{margin:0}.gal svg{display:block;width:100%;height:auto;border-radius:12px}.gal figcaption{font-weight:600;font-size:15px;margin-top:8px}
+.svc svg{width:40px;height:40px;margin-bottom:12px}.svc p{color:var(--mute);font-size:15px}
+.svc ul{margin:8px 0 0;padding-inline-start:18px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px;margin-top:28px;padding:0;list-style:none}
+.steps li{border-top:3px solid var(--acc);padding-top:14px}.steps b{display:block;font:700 18px Saira,sans-serif;margin-bottom:4px}
+.steps span{color:#b9c3cd;font-size:15px}
+.loc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:28px}
+.loc div{border-inline-start:4px solid var(--card);padding:6px 0 6px 16px}.loc small{color:var(--mute);display:block}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+input,select,textarea{width:100%;min-height:44px;font:16px Inter,sans-serif;padding:9px 11px;border:1.5px solid var(--line);border-radius:9px;background:var(--field);color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:24px;align-items:start}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+.row{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;align-items:end;margin-bottom:10px}
+.row button{min-height:44px;border:1.5px solid var(--line);background:transparent;color:var(--mute);border-radius:9px;cursor:pointer;font-size:20px}
+.row .hd{font-size:13px;color:var(--mute);font-weight:600}
+@media(max-width:600px){.row{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px;border:1px solid var(--line);border-radius:12px}.row .nm{grid-column:1/-1}.row.head{display:none}}
+.unit{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 16px}.unit select{width:auto}
+.out{background:var(--slate);color:#e9edf1;border-radius:16px;padding:22px}
+.big{font:800 clamp(36px,5vw,52px) Saira,sans-serif;line-height:1;white-space:nowrap}
+.kv{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:16px}.kv small{display:block;color:#9aa6b2;font-size:13px}
+.pick{background:var(--acc);color:#fff;border-radius:10px;padding:12px 14px;margin:6px 0 16px;font-weight:600}
+.bars{display:grid;gap:8px}.bar{font-size:13px}.bar .t{display:flex;justify-content:space-between;gap:8px}
+.bar .tr{height:8px;background:#2c3946;border-radius:4px;overflow:hidden;margin-top:3px}.bar .f{height:100%;background:#7fa2c2}
+.bar.ok .f{background:var(--card)}.bar.over .f{background:#e0574f}
+.note{font-size:13px;color:var(--mute)}.out .note{color:#9aa6b2}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.form .full{grid-column:1/-1}@media(max-width:600px){.form{grid-template-columns:1fr}}
+.msg{display:none;margin-top:18px;border:1.5px dashed var(--line);border-radius:12px;padding:16px}
+.msg pre{white-space:pre-wrap;font:15px/1.5 Inter,sans-serif;margin:0 0 12px}
+.err{color:var(--acc2);font-size:14px;min-height:1.2em}
+footer{background:var(--slate);color:#b9c3cd;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+footer b{color:#fff;display:block;margin-bottom:6px}footer a{color:#e9edf1}
+.copy{border-top:1px solid #2c3946;margin-top:28px;padding-top:16px;font-size:13px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="PMJ Logistics Solutions home">
+    <img src="logo.png" alt="PMJ Logistics Solutions" width="169" height="49">
+  </a>
+  <div class="links scroll">
+    <a href="#services">Services</a><a href="#gallery">Warehouses</a><a href="#how">How we work</a><a href="#locations">Locations</a><a href="#calculator">Load calculator</a><a href="#contact">Contact</a>
+  </div>
+  <a class="btn" href="#quote">Get a quote</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+  <div>
+    <h1>Warehousing and transport that keeps your stock <em>moving</em></h1>
+    <p>PMJ Logistics Solutions runs warehouses, plans truck loads and moves goods for manufacturers and distributors across South and West India. One team handles storage, dispatch and delivery.</p>
+    <div class="cta"><a class="btn" href="#quote">Request a quote</a><a class="btn ghost" href="tel:+918975756725">Call +91 89757 56725</a><a class="btn ghost" href="#calculator">Check truck size</a></div>
+    <ul class="ticks"><li>Warehousing</li><li>FTL and part loads</li><li>CFT load planning</li><li>Daily stock reports</li></ul>
+  </div>
+  <svg class="scene" viewBox="0 0 640 420" role="img" aria-label="Warehouse with loaded racks and a truck at the loading dock">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16376a"/><stop offset="1" stop-color="#0b2547"/></linearGradient>
+      <linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff5e0" stop-opacity=".35"/><stop offset="1" stop-color="#fff5e0" stop-opacity="0"/></linearGradient>
+      <g id="box"><rect width="34" height="26" fill="#c8a06a"/><rect width="34" height="5" fill="#d9b585"/><rect x="14" width="6" height="26" fill="#b08654"/><rect y="21" width="34" height="5" fill="#a97f4d"/></g>
+    </defs>
+    <rect width="640" height="420" fill="url(#sky)"/>
+    <path d="M0 70 320 20 640 70v280H0z" fill="#2f3f50"/>
+    <path d="M0 70 320 20 640 70" fill="none" stroke="#4b5d70" stroke-width="4"/>
+    <rect x="40" y="90" width="300" height="260" fill="#26333f"/>
+    <path d="M140 90h100l40 260H100z" fill="url(#lit)"/>
+    <g fill="#2f6fd0"><rect x="50" y="110" width="8" height="240"/><rect x="190" y="110" width="8" height="240"/><rect x="322" y="110" width="8" height="240"/></g>
+    <g fill="#8796a5"><rect x="50" y="170" width="280" height="6"/><rect x="50" y="240" width="280" height="6"/><rect x="50" y="310" width="280" height="6"/></g>
+    <g>
+      <use href="#box" x="64" y="144"/><use href="#box" x="102" y="144"/><use href="#box" x="140" y="144"/><use href="#box" x="206" y="144"/><use href="#box" x="244" y="144"/><use href="#box" x="282" y="144"/>
+      <use href="#box" x="64" y="214"/><use href="#box" x="102" y="214"/><use href="#box" x="206" y="214"/><use href="#box" x="244" y="214"/><use href="#box" x="282" y="214"/><use href="#box" x="140" y="214"/>
+      <use href="#box" x="64" y="284"/><use href="#box" x="140" y="284"/><use href="#box" x="206" y="284"/><use href="#box" x="282" y="284"/><use href="#box" x="102" y="284"/>
+    </g>
+    <rect x="360" y="150" width="250" height="200" fill="#151e27"/>
+    <rect x="360" y="150" width="250" height="14" fill="#2f6fd0"/>
+    <g fill="#26333f"><rect x="372" y="172" width="226" height="6"/><rect x="372" y="186" width="226" height="6"/></g>
+    <g class="truck">
+      <rect x="378" y="206" width="200" height="118" rx="4" fill="#e9edf1"/>
+      <rect x="378" y="206" width="200" height="10" fill="#ffffff"/>
+      <rect x="378" y="300" width="200" height="24" fill="#cfd6dd"/>
+      <text x="478" y="268" text-anchor="middle" font-family="Saira,sans-serif" font-weight="800" font-size="30" fill="#1f2b38">PMJ</text>
+      <rect x="578" y="236" width="52" height="88" rx="6" fill="#2f6fd0"/>
+      <rect x="590" y="246" width="30" height="30" rx="3" fill="#9fc3e0"/>
+      <circle cx="420" cy="330" r="18" fill="#111"/><circle cx="420" cy="330" r="7" fill="#8796a5"/>
+      <circle cx="600" cy="330" r="18" fill="#111"/><circle cx="600" cy="330" r="7" fill="#8796a5"/>
+    </g>
+    <rect y="348" width="640" height="72" fill="#3a4856"/>
+    <rect y="348" width="640" height="4" fill="#56687a"/>
+    <g fill="#e5c34a"><rect x="40" y="380" width="40" height="5"/><rect x="120" y="380" width="40" height="5"/><rect x="200" y="380" width="40" height="5"/><rect x="280" y="380" width="40" height="5"/></g>
+    <g transform="translate(250 318)"><rect x="0" y="12" width="56" height="18" fill="#2f6fd0"/><rect x="40" y="-30" width="5" height="44" fill="#8796a5"/><use href="#box" x="2" y="-16"/><circle cx="12" cy="32" r="6" fill="#111"/><circle cx="46" cy="32" r="6" fill="#111"/></g>
+  </svg>
+</div></header>
+
+<section class="band alt" id="services"><div class="wrap">
+  <h2>What we handle for you</h2>
+  <p>Pick one service or hand over the full chain from inbound to last mile.</p>
+  <div class="grid" id="svcGrid"></div>
+</div></section>
+
+
+<section class="band" id="gallery"><div class="wrap">
+  <h2>Inside our warehouses</h2>
+  <p>Racked storage, marked aisles, covered docks and trained handling teams.</p>
+  <div class="gal">
+    <figure><svg viewBox="0 0 400 260" role="img" aria-label="Racking aisle with cartons on pallets"><rect width="400" height="260" fill="#0f2c55"/><path d="M150 0h100l60 260H90z" fill="#fff5e0" opacity=".12"/>
+      <g fill="#2f6fd0"><rect x="20" y="20" width="7" height="200"/><rect x="120" y="40" width="6" height="170"/><rect x="274" y="40" width="6" height="170"/><rect x="373" y="20" width="7" height="200"/></g>
+      <g fill="#8fa6c4"><path d="M20 80 126 92v5L20 85zM20 150 126 156v5L20 155zM380 80 280 92v5l100-12zM380 150 280 156v5l100-6z"/></g>
+      <use href="#box" x="34" y="50"/><use href="#box" x="74" y="56"/><use href="#box" x="34" y="120"/><use href="#box" x="74" y="124"/><use href="#box" x="34" y="190"/><use href="#box" x="292" y="56"/><use href="#box" x="332" y="50"/><use href="#box" x="292" y="124"/><use href="#box" x="332" y="120"/><use href="#box" x="332" y="190"/>
+      <rect y="220" width="400" height="40" fill="#1b3d6e"/><path d="M180 220h8l-20 40h-8zM212 220h8l20 40h-8z" fill="#e5c34a"/></svg>
+      <figcaption>Racked storage by product category</figcaption></figure>
+    <figure><svg viewBox="0 0 400 260" role="img" aria-label="Loading dock with truck backed in"><rect width="400" height="260" fill="#0b2547"/><rect x="0" y="40" width="400" height="12" fill="#2f6fd0"/>
+      <g fill="#16376a"><rect x="20" y="70" width="110" height="130"/><rect x="145" y="70" width="110" height="130"/><rect x="270" y="70" width="110" height="130"/></g>
+      <rect x="160" y="96" width="80" height="104" fill="#e9edf1"/><rect x="160" y="96" width="80" height="8" fill="#fff"/><use href="#box" x="166" y="168"/><use href="#box" x="202" y="168"/><use href="#box" x="184" y="140"/>
+      <g fill="#8fa6c4"><rect x="30" y="80" width="90" height="6"/><rect x="30" y="92" width="90" height="6"/><rect x="280" y="80" width="90" height="6"/><rect x="280" y="92" width="90" height="6"/></g>
+      <rect y="200" width="400" height="60" fill="#3a4f6b"/><g fill="#e5c34a"><rect x="40" y="200" width="60" height="6"/><rect x="170" y="200" width="60" height="6"/><rect x="300" y="200" width="60" height="6"/></g></svg>
+      <figcaption>Covered loading bays</figcaption></figure>
+    <figure><svg viewBox="0 0 400 260" role="img" aria-label="Forklift carrying a pallet"><rect width="400" height="260" fill="#12305c"/><g fill="#1b3d6e"><rect x="0" y="40" width="400" height="8"/><rect x="0" y="110" width="400" height="8"/></g>
+      <use href="#box" x="30" y="84"/><use href="#box" x="68" y="84"/><use href="#box" x="300" y="84"/><use href="#box" x="338" y="84"/><use href="#box" x="30" y="14"/><use href="#box" x="338" y="14"/>
+      <rect y="210" width="400" height="50" fill="#3a4f6b"/>
+      <g transform="translate(120 120)"><rect x="70" y="40" width="90" height="50" rx="6" fill="#2f6fd0"/><path d="M90 40V5h50v35" fill="none" stroke="#e9edf1" stroke-width="6"/><rect x="58" y="0" width="8" height="92" fill="#8fa6c4"/><rect x="0" y="72" width="66" height="7" fill="#8fa6c4"/><use href="#box" x="4" y="46"/><use href="#box" x="30" y="46" opacity=".9"/><circle cx="90" cy="92" r="14" fill="#111"/><circle cx="145" cy="92" r="14" fill="#111"/><circle cx="90" cy="92" r="5" fill="#8fa6c4"/><circle cx="145" cy="92" r="5" fill="#8fa6c4"/></g></svg>
+      <figcaption>Trained forklift and handling team</figcaption></figure>
+    <figure><svg viewBox="0 0 400 260" role="img" aria-label="Stock count with scanner and tablet"><rect width="400" height="260" fill="#0b2547"/>
+      <g><use href="#box" x="40" y="150"/><use href="#box" x="78" y="150"/><use href="#box" x="116" y="150"/><use href="#box" x="59" y="124"/><use href="#box" x="97" y="124"/><use href="#box" x="78" y="98"/></g>
+      <rect y="176" width="400" height="84" fill="#3a4f6b"/>
+      <rect x="210" y="50" width="150" height="110" rx="10" fill="#e9edf1"/><rect x="222" y="62" width="126" height="86" rx="4" fill="#fff"/>
+      <g fill="#2f6fd0"><rect x="232" y="72" width="80" height="8" rx="2"/></g><g fill="#c8d3e2"><rect x="232" y="90" width="106" height="6"/><rect x="232" y="104" width="106" height="6"/><rect x="232" y="118" width="106" height="6"/></g><rect x="232" y="132" width="60" height="6" fill="#136a78"/>
+      <path d="M150 110 200 90" stroke="#ff4d4d" stroke-width="2" stroke-dasharray="4 3"/></svg>
+      <figcaption>Barcode stock counts and daily reports</figcaption></figure>
+  </div>
+  <p class="note">Illustrations shown. Real site photos will replace them.</p>
+</div></section>
+
+<section class="band dark" id="how"><div class="wrap">
+  <h2>How a new account starts</h2>
+  <ol class="steps">
+    <li><b>Share your SKU list</b><span>Item sizes, weights and monthly volumes. We map storage by product category.</span></li>
+    <li><b>Site and layout plan</b><span>Rack and floor locations, dock slots and staff plan for your volume.</span></li>
+    <li><b>Go live fast</b><span>Our team sets up on site, receives the first stock and trains your users.</span></li>
+    <li><b>Run and report</b><span>Daily stock, dispatch and POD reports. One contact person for every issue.</span></li>
+  </ol>
+</div></section>
+
+<section class="band" id="locations"><div class="wrap">
+  <h2>Where we operate</h2>
+  <div class="loc">
+    <div><h3>Pune, Maharashtra</h3><small>Head office</small><p>Accounts, planning and transport control for all sites.</p></div>
+    <div><h3>Vallam, Sriperumbudur, Chennai</h3><small>Warehouse</small><p>Storage and dispatch for Tamil Nadu and nearby states.</p></div>
+    <div><h3>Vijayawada, Andhra Pradesh</h3><small>Warehouse, new site</small><p>Storage and distribution for Andhra Pradesh and Telangana.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="calculator"><div class="wrap">
+  <h2>Which truck do you need?</h2>
+  <p>Enter carton sizes and quantities. The calculator gives total CFT and weight, then picks the smallest vehicle that fits.</p>
+  <div class="calc">
+    <div>
+      <div class="unit"><label for="u" style="margin:0">Carton size in</label><select id="u"><option value="cm">cm</option><option value="in">inch</option><option value="ft">feet</option></select></div>
+      <div class="row head"><span class="hd">Item</span><span class="hd">L</span><span class="hd">W</span><span class="hd">H</span><span class="hd">Qty</span><span class="hd">kg each</span><span></span></div>
+      <div id="rows"></div>
+      <div class="cta" style="margin-top:8px"><button class="btn ghost" id="add" type="button">Add item</button><button class="btn ghost" id="clr" type="button">Clear all</button></div>
+      <p class="note">Sample items shown. Replace them with your own.</p>
+    </div>
+    <div class="out" aria-live="polite">
+      <div class="kv"><div><small>Total volume</small><span class="big" id="cft">0</span> <span>CFT</span></div><div><small>Total weight</small><span class="big" id="kg">0</span> <span>kg</span></div></div>
+      <div class="pick" id="pick">Add items to see a vehicle</div>
+      <div class="bars" id="bars"></div>
+      <p class="note">Load capacity uses 85% of body volume for loading gaps. Body sizes and payloads are typical values and vary by vehicle.</p>
+      <button class="btn" id="toQuote" type="button" style="margin-top:8px">Use this in a quote</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="quote"><div class="wrap">
+  <h2>Request a quote</h2>
+  <p>Fill the form. It makes a ready message that you can send to us by email or WhatsApp.</p>
+  <form class="form" id="qf" novalidate>
+    <div><label for="q-name">Your name *</label><input id="q-name" autocomplete="name"></div>
+    <div><label for="q-co">Company</label><input id="q-co" autocomplete="organization"></div>
+    <div><label for="q-ph">Phone *</label><input id="q-ph" type="tel" autocomplete="tel" inputmode="tel"></div>
+    <div><label for="q-sv">Service</label><select id="q-sv"><option>Transport (full truck)</option><option>Transport (part load)</option><option>Warehousing</option><option>Warehousing + distribution</option><option>Load planning</option><option>Other</option></select></div>
+    <div><label for="q-fr">Pickup city</label><input id="q-fr" placeholder="e.g. Pune"></div>
+    <div><label for="q-to">Delivery city</label><input id="q-to" placeholder="e.g. Vijayawada"></div>
+    <div><label for="q-ld">Load details</label><input id="q-ld" placeholder="CFT, weight, no. of cartons"></div>
+    <div><label for="q-dt">Needed by</label><input id="q-dt" type="date"></div>
+    <div class="full"><label for="q-nt">Notes</label><textarea id="q-nt" placeholder="Product type, handling needs, monthly volume"></textarea></div>
+    <div class="full"><div class="err" id="qerr"></div><button class="btn" type="submit">Make my quote request</button></div>
+  </form>
+  <div class="msg" id="msg">
+    <pre id="msgTxt"></pre>
+    <div class="cta" style="margin-top:0"><button class="btn" id="cp" type="button">Copy message</button><a class="btn" id="wa" href="https://wa.me/918975756725" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn ghost" id="mail" href="#">Open in email</a></div>
+    <p class="note">Send to WhatsApp <b>+91 89757 56725</b> or email <b>rakesh@pmjsolutions.in</b>. If the email button does not open, copy the message and paste it in your mail or WhatsApp.</p>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div><img class="flogo" src="logo.png" alt="PMJ Logistics Solutions" width="169" height="49" style="margin-bottom:10px">Warehousing, transport and load planning.</div>
+  <div><b>Email</b><a href="mailto:rakesh@pmjsolutions.in">rakesh@pmjsolutions.in</a></div>
+  <div><b>Offices</b>Pune · Chennai (Vallam) · Vijayawada</div>
+  <div><b>Phone and WhatsApp</b><a href="tel:+918975756725">+91 89757 56725</a><br><a href="https://wa.me/918975756725" target="_blank" rel="noopener">Chat on WhatsApp</a></div>
+  <div><b>Hours</b>9:00 am to 5:00 pm</div>
+</div><div class="wrap copy">© 2026 PMJ Logistics Solutions</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=p=>`<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2f6fd0" opacity=".12"/><path d="${p}" fill="none" stroke="#2f6fd0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+const svcs=[
+ ['Warehousing','M8 18 20 10l12 8v14H8zM14 32V22h12v10','Secure storage with rack and floor locations planned by product category.',['Inbound check and GRN','Bin and category mapping','Cycle counts']],
+ ['Transport','M6 14h18v14H6zM24 19h6l4 5v4H24zM12 31a2 2 0 1 0 .1 0M29 31a2 2 0 1 0 .1 0','Full truck and part loads, from Tata Ace to 32 ft containers.',['Vetted transporters','LR and POD tracking','Toll and halting billed clearly']],
+ ['Load planning','M8 12h24v18H8zM8 20h24M18 12v18','CFT-wise loading plans so every truck leaves full and balanced.',['Max volume use','Weight spread','Printable loading sheet']],
+ ['Distribution','M20 8v24M8 20h24M12 12l16 16M28 12 12 28','Dispatch from our warehouse to dealers, stores and project sites.',['Multi-drop routes','Same-day dispatch cut-off','Delivery proof photos']],
+ ['Inventory reports','M10 30V18M18 30V10M26 30V22M32 30H8','Clear daily reports on stock, ageing, inbound and outbound.',['Daily stock email','Damaged stock list','Monthly MIS']],
+ ['Returns handling','M28 14a10 10 0 1 0 2 10M28 8v6h-6','Receive, check and sort customer returns and defectives.',['Grade A / B / scrap','Return to vendor','Photo records']]
+];
+$('#svcGrid').innerHTML=svcs.map(([t,p,d,l])=>`<div class="svc">${ic(p)}<h3>${t}</h3><p>${d}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const veh=[['Tata Ace',7,4.8,4.8,750],['Pickup 8 ft',8,5,5,1500],['14 ft truck',14,6,6.5,4000],['17 ft truck',17,6,7,5000],['19 ft truck',19,7,7,7000],['22 ft truck',22,7.5,7.5,9000],['24 ft truck',24,8,8,10000],['32 ft container',32,8,8,15000]]
+ .map(([n,l,w,h,kg])=>({n,cap:Math.round(l*w*h*.85),kg,dim:`${l}×${w}×${h} ft`}));
+const div={cm:28316.85,in:1728,ft:1};
+let items=[];
+try{items=JSON.parse(localStorage.getItem('pmjItems')||'null')}catch(e){}
+if(!Array.isArray(items)||!items.length)items=[['Split AC outdoor unit',95,40,70,40,45],['Split AC indoor unit',110,35,30,40,14],['Window AC',75,70,50,20,55]];
+let unit='cm';try{unit=localStorage.getItem('pmjUnit')||'cm'}catch(e){}
+$('#u').value=unit;
+const fld=(i,k,v,lab,cls='')=>`<div class="${cls}"><label class="sr" for="f${i}-${k}" style="font-size:13px;font-weight:600;color:var(--mute)">${lab}</label><input id="f${i}-${k}" data-i="${i}" data-k="${k}" value="${esc(v)}" ${k?'inputmode="decimal"':''}></div>`;
+const render=()=>{
+ $('#rows').innerHTML=items.map((r,i)=>`<div class="row">${fld(i,0,r[0],'Item','nm')}${fld(i,1,r[1],'L')}${fld(i,2,r[2],'W')}${fld(i,3,r[3],'H')}${fld(i,4,r[4],'Qty')}${fld(i,5,r[5],'kg each')}<button type="button" data-del="${i}" aria-label="Remove item">×</button></div>`).join('')||'<p class="note">No items yet. Add one.</p>';
+ calc();
+};
+let last={cft:0,kg:0,pick:''};
+const calc=()=>{
+ const d=div[unit];let cft=0,kg=0;
+ for(const r of items){const q=+r[4]||0;cft+=(+r[1]||0)*(+r[2]||0)*(+r[3]||0)/d*q;kg+=(+r[5]||0)*q}
+ $('#cft').textContent=Math.round(cft).toLocaleString('en-IN');$('#kg').textContent=Math.round(kg).toLocaleString('en-IN');
+ let fit=veh.find(v=>cft<=v.cap&&kg<=v.kg),txt;
+ if(!cft)txt='Add items to see a vehicle';
+ else if(fit)txt=`Best fit: ${fit.n} (${fit.dim}), about ${Math.round(cft/fit.cap*100)}% full`;
+ else{const b=veh[veh.length-1];const n=Math.max(Math.ceil(cft/b.cap),Math.ceil(kg/b.kg));txt=`Needs ${n} × ${b.n}`}
+ $('#pick').textContent=txt;
+ $('#bars').innerHTML=veh.map(v=>{const p=v.cap?cft/v.cap*100:0,over=p>100||kg>v.kg;return `<div class="bar ${over?'over':(fit===v?'ok':'')}"><div class="t"><span>${v.n}</span><span>${cft?Math.round(p)+'%':'–'}${kg>v.kg&&cft?' · overweight':''}</span></div><div class="tr"><div class="f" style="width:${Math.min(p,100)}%"></div></div></div>`}).join('');
+ last={cft:Math.round(cft),kg:Math.round(kg),pick:cft?txt:''};
+ try{localStorage.setItem('pmjItems',JSON.stringify(items));localStorage.setItem('pmjUnit',unit)}catch(e){}
+};
+$('#rows').addEventListener('input',e=>{const t=e.target;if(t.dataset.k==null)return;items[+t.dataset.i][+t.dataset.k]=t.value;calc()});
+$('#rows').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;items.splice(+b.dataset.del,1);render()});
+$('#add').addEventListener('click',()=>{items.push(['New item','','','',1,'']);render();const n=document.getElementById(`f${items.length-1}-0`);if(n){n.focus();n.select()}});
+$('#clr').addEventListener('click',()=>{items=[];render()});
+$('#u').addEventListener('change',e=>{unit=e.target.value;calc()});
+$('#toQuote').addEventListener('click',()=>{if(last.cft){$('#q-ld').value=`${last.cft} CFT, ${last.kg} kg (${last.pick})`}$('#quote').scrollIntoView();$('#q-name').focus({preventScroll:true})});
+render();
+
+const g=id=>$(id).value.trim();
+$('#qf').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!g('#q-name')||!/\d{10}/.test(g('#q-ph').replace(/\D/g,''))){$('#qerr').textContent='Enter your name and a 10-digit phone number.';return}
+ $('#qerr').textContent='';
+ const lines=[['Name',g('#q-name')],['Company',g('#q-co')],['Phone',g('#q-ph')],['Service',g('#q-sv')],['From',g('#q-fr')],['To',g('#q-to')],['Load',g('#q-ld')],['Needed by',g('#q-dt')],['Notes',g('#q-nt')]].filter(x=>x[1]);
+ const txt='Quote request – PMJ Logistics Solutions\n\n'+lines.map(([k,v])=>`${k}: ${v}`).join('\n');
+ $('#msgTxt').textContent=txt;
+ $('#mail').href='mailto:rakesh@pmjsolutions.in?subject='+encodeURIComponent('Quote request: '+g('#q-sv'))+'&body='+encodeURIComponent(txt);
+ $('#wa').href='https://wa.me/918975756725?text='+encodeURIComponent(txt);$('#msg').style.display='block';$('#msg').scrollIntoView({block:'nearest'});
+});
+$('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#msgTxt').textContent);$('#cp').textContent='Copied'}catch(e){$('#cp').textContent='Select the text and copy'}setTimeout(()=>$('#cp').textContent='Copy message',2000)});
+}
+</script>
+</body>
+</html>
